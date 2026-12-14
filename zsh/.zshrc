@@ -212,4 +212,6 @@ alias gg='germes'
 [[ $TERM_PROGRAM == Orca ]] && unset TMUX TMUX_PANE
 
 # Rust (rustup from Homebrew)
-export PATH="/opt/homebrew/opt/rustup/bin:$PATH"
+if [[ -d "$HOMEBREW_PREFIX/opt/rustup/bin" ]]; then
+  export PATH="$HOMEBREW_PREFIX/opt/rustup/bin:$PATH"
+fi
