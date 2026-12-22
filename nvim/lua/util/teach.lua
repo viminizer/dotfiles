@@ -11,7 +11,6 @@
 --     show real type errors before TypeScript is introduced
 --   * absolute line numbers, so "look at line 42" means something
 --   * a block cursor, which is far easier to follow on a recording
---   * the CursorHold diagnostic float off, so it stops covering the code
 --   * the font size up, because 16pt is unreadable on a projector
 --   * keystrokes on screen, so nobody has to ask what you just pressed
 local M = {}
@@ -108,8 +107,6 @@ end
 
 ---@param on boolean
 function M.set(on)
-  -- Read by the CursorHold diagnostic float in config/options.lua and by the
-  -- lualine indicator, so it has to be set before anything else runs.
   vim.g.teach_mode = on
 
   -- A blinking block in insert mode. The daily `hor25` underline is nearly

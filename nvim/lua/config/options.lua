@@ -43,7 +43,7 @@ vim.opt.fillchars:append({
   vertright = "├",
   verthoriz = "┼",
 })
-vim.opt.updatetime = 500 -- CursorHold delay; below ~500 the CursorHold autocmds below poll too hard
+vim.opt.updatetime = 500
 -- textwidth is set per-filetype in config/autocmds.lua, not globally.
 -- Diagnostic display lives in plugins/lsp.lua under nvim-lspconfig's `diagnostics` opts.
 -- Setting it here does nothing: LazyVim replaces the whole config when lspconfig loads.
@@ -53,20 +53,6 @@ vim.opt.updatetime = 500 -- CursorHold delay; below ~500 the CursorHold autocmds
 -- when a server dies -- without the per-message firehose that caused that.
 -- Set to "debug" temporarily when you actually need to trace a language server.
 vim.lsp.set_log_level("error")
-
--- Automatically open floating diagnostics on cursor hold
-local diag_float_grp = vim.api.nvim_create_augroup("DiagnosticFloat", { clear = true })
-vim.api.nvim_create_autocmd("CursorHold", {
-  group = diag_float_grp,
-  callback = function()
-    -- Teaching means pausing to talk, and every pause fires CursorHold. The
-    -- float would spend the lesson covering the line being explained.
-    if vim.g.teach_mode then
-      return
-    end
-    vim.diagnostic.open_float(nil, { focusable = false, scope = "cursor" })
-  end,
-})
 
 -- Global border for all floating windows
 local border = "rounded"
