@@ -194,7 +194,6 @@ alias hh="$HOME/.local/bin/hermes"
 # nvm's default node. Without that global entry the shim errors out instead of
 # falling through, so node breaks outside asdf-managed projects.
 export PATH="${ASDF_DATA_DIR:-$HOME/.asdf}/shims:$PATH"
-alias gg='germes'
 
 # Orca can inherit a stale $TMUX from the shell that launched it, which blocks tmux.
 [[ $TERM_PROGRAM == Orca ]] && unset TMUX TMUX_PANE
