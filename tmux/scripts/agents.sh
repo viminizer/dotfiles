@@ -1,25 +1,36 @@
 #!/bin/sh
-# Only inspect the visible footer. A prompt alone doesn't prove a task is done.
-pane_state() {
-    tmux capture-pane -p -t "$1" | tail -n 15 | LC_ALL=C awk '
-        /esc to interrupt|esc to cancel/ { busy=1 }
-        /Yes, proceed|Yes, allow once|Enter to confirm.*Esc to cancel/ { approval=1 }
-        /^›|^❯/ { prompt=1 }
-        END {
-            if (approval) print "1waiting"
-            else if (busy) print "2working"
-            else if (prompt) print "3idle"
-            else print "4unknown"
-        }'
-}
-
 list_agents() {
-    tmux list-panes -a -F '#{pane_id} #{pane_current_command} #{session_name}:#{window_index}.#{pane_index}  #{window_name}  #{b:pane_current_path}  #{pane_title}' |
-    while read -r id command label; do
-        case "$command" in
-            codex|claude) printf '%s %s %-8s %s\n' "$(pane_state "$id")" "$id" "$command" "$label" ;;
-        esac
-    done | LC_ALL=C sort | awk '{printf "%s %-8s %s\n", $2, substr($1,2), substr($0,index($0,$3))}'
+    # Batch captures in one tmux client. Plain captures strip ESC, so it
+    # separates pane records without matching ordinary terminal text.
+    sep=$(printf '\033')
+    tmux list-panes -a -F '#{pane_id} #{pane_current_command}' | {
+        set --
+        while read -r id command; do
+            case "$command" in
+                codex|claude)
+                    set -- "$@" display-message -p -t "$id" \
+                        "$sep#{pane_id} #{p8:pane_current_command} #{session_name}:#{window_index}.#{pane_index}  #{window_name}  #{b:pane_current_path}  #{pane_title}" \; \
+                        capture-pane -p -t "$id" \;
+                    ;;
+            esac
+        done
+        if [ "$#" -gt 0 ]; then tmux "$@"; fi
+    } | LC_ALL=C awk -v RS='\033' -v FS='\n' '
+        NF {
+            # First field is the label. Check only the last 15 visible lines.
+            state="4unknown"
+            for (i=NF-1; i>1 && i>=NF-15; i--) {
+                if ($i ~ /Yes, proceed|Yes, allow once|Enter to confirm.*Esc to cancel/) {
+                    state="1waiting"
+                    break
+                }
+                if ($i ~ /esc to interrupt|esc to cancel/) state="2working"
+                if (state=="4unknown" && $i ~ /^›|^❯/) state="3idle"
+            }
+            sub(/[[:blank:]]+$/, "", $1)
+            print state, $1
+        }
+    ' | LC_ALL=C sort | awk '{printf "%s %-8s %s\n", $2, substr($1,2), substr($0,index($0,$3))}'
 }
 
 case ${1:-dashboard} in
