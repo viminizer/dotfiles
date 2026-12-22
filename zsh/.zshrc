@@ -30,10 +30,12 @@ setopt SHARE_HISTORY
 # Completion (cached)
 # -------------------------
 autoload -Uz compinit
-if [[ -n ~/.zcompdump(#qN.mh+24) ]]; then
-  compinit
+# Login shells have extra completions. Sharing a dump makes each shell
+# rebuild it whenever the previous shell saw a different file count.
+if [[ -o login ]]; then
+  compinit -d "${ZDOTDIR:-$HOME}/.zcompdump-login"
 else
-  compinit -C
+  compinit
 fi
 
 # -------------------------
