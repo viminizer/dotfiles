@@ -79,6 +79,12 @@ return {
   {
     "nvim-lualine/lualine.nvim",
     opts = function(_, opts)
+      -- tmux shows the branch and the desktop bar shows the clock.
+      if vim.env.TMUX and vim.env.TMUX ~= "" then
+        opts.sections.lualine_b = {}
+        opts.sections.lualine_z = {}
+      end
+
       -- Which beat is checked out, so neither you nor the class has to guess
       -- where in the course the repo currently sits.
       table.insert(opts.sections.lualine_x, 1, {

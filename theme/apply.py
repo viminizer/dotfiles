@@ -97,7 +97,6 @@ TARGETS = [
     "tmux/tmux.conf",
     "tmux/scripts/pr-status.sh",
     "tmux/scripts/git-branch.sh",
-    "tmux/scripts/runtimes.sh",
     "borders/bordersrc",
     "sketchybar/plugins/battery.sh",
     "sketchybar/plugins/cpu.sh",
