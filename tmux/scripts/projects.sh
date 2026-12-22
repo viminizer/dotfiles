@@ -51,8 +51,6 @@ if [ "$target" = - ]; then
         i=$((i+1))
         name=$base-$i
     done
-    target=$(tmux new-session -dP -F '#{session_id}' -s "$name" -c "$path" -n editor 'if command -v nvim >/dev/null; then exec nvim; else exec "$SHELL"; fi')
-    tmux new-window -d -t "$target:" -c "$path" -n agent 'if command -v codex >/dev/null; then exec codex; else exec "$SHELL"; fi'
-    tmux new-window -d -t "$target:" -c "$path" -n shell
+    target=$(tmux new-session -dP -F '#{session_id}' -s "$name" -c "$path" -n shell)
 fi
 tmux switch-client -t "$target"
