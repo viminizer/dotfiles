@@ -1129,17 +1129,6 @@
   # Custom icon.
   # typeset -g POWERLEVEL9K_RBENV_VISUAL_IDENTIFIER_EXPANSION='⭐'
 
-  ####################[ java_version: java version (https://www.java.com/) ]####################
-  # Java version color.
-  typeset -g POWERLEVEL9K_JAVA_VERSION_FOREGROUND=1
-  typeset -g POWERLEVEL9K_JAVA_VERSION_BACKGROUND=7
-  # Show java version only when in a java project subdirectory.
-  typeset -g POWERLEVEL9K_JAVA_VERSION_PROJECT_ONLY=true
-  # Show brief version.
-  typeset -g POWERLEVEL9K_JAVA_VERSION_FULL=false
-  # Custom icon.
-  # typeset -g POWERLEVEL9K_JAVA_VERSION_VISUAL_IDENTIFIER_EXPANSION='⭐'
-
   ###[ package: name@version from package.json (https://docs.npmjs.com/files/package.json) ]####
   # Package color.
   typeset -g POWERLEVEL9K_PACKAGE_FOREGROUND=0
@@ -1765,19 +1754,6 @@
   # No instant_prompt_git_worktree on purpose: instant prompt runs before
   # gitstatusd has answered, so VCS_STATUS_WORKDIR is empty and the segment
   # would flicker in and out on every new shell.
-
-  # Java version, from P10K_JAVA_VERSION which .zshrc computes once at startup.
-  # Deliberately not calling `java -version` here: that starts a JVM, costs about
-  # 200ms, and this function runs on every prompt. The tradeoff is that switching
-  # JDKs needs a new shell to show up, which is fine - JAVA_HOME is pinned anyway.
-  function prompt_java_version() {
-    [[ -n $P10K_JAVA_VERSION ]] || return
-    p10k segment -f 0 -b 166 -i '' -t "$P10K_JAVA_VERSION"
-  }
-
-  function instant_prompt_java_version() {
-    prompt_java_version
-  }
 
   # User-defined prompt segments can be customized the same way as built-in segments.
   typeset -g POWERLEVEL9K_EXAMPLE_FOREGROUND=3

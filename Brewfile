@@ -24,10 +24,6 @@ brew "bat"
 brew "eza"
 # Render markdown on the CLI
 brew "glow"
-# Tool for glamorous shell scripts
-brew "gum"
-# Display directories as trees (with optional color/HTML output)
-brew "tree"
 # Manage multiple Node.js versions
 brew "nvm"
 
@@ -46,8 +42,6 @@ brew "gh"
 brew "tmux"
 # Lazier way to manage everything docker
 brew "lazydocker"
-# Cross-platform TUI database management tool
-brew "lazysql"
 # Blazing fast terminal file manager written in Rust, based on async I/O
 brew "yazi"
 
